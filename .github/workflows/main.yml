@@ -23,7 +23,7 @@ on:
         options:
           - 'merge (合并去重: 保活复测历史池并与本次新发现合并)'
           - 'overwrite (覆盖最新: 仅保留本次扫描新结果，丢弃历史存活池)'
-        default: 'merge (合并去重: 保活复测历史池并与本次新发现合并)'
+        default: 'overwrite (覆盖最新: 仅保留本次扫描新结果，丢弃历史存活池)'
       protocol:
         description: '探测协议模式'
         required: false
@@ -36,7 +36,7 @@ on:
           - 'http_only (仅 HTTP 正向代理)'
           - 'https_only (仅 HTTPS CONNECT 代理)'
           - 'socks4_only (仅 SOCKS4)'
-        default: 'all (全协议: HTTP/HTTPS/SOCKS4/SOCKS5)'
+        default: 'https_only (仅 HTTPS CONNECT 代理)'
       dict_mode:
         description: '弱密码字典模式'
         required: false
@@ -70,11 +70,11 @@ on:
           - '1-10000 (常用前 10000 端口)'
           - '1-65535 (全端口 1~65535)'
           - 'custom (使用下方自定义端口，支持逗号或范围)'
-        default: 'auto (按探测协议智能匹配常规端口)'
+        default: 'custom (使用下方自定义端口，支持逗号或范围)'
       custom_ports:
         description: '自定义端口 (支持单个端口、逗号分隔、或范围如 1-65535、8000-8080)'
         required: false
-        default: '1080'
+        default: '443'
       workers:
         description: '每台机器并发 Goroutine 数 (推荐 1000~3000)'
         required: false
